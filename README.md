@@ -9,16 +9,17 @@ Aplikasi frontend berbasis **Streamlit** untuk **Tahap 6 (Deployment)** UAS Beng
 ## Struktur File
 
 ```text
-├── app.py                        # Seluruh kode aplikasi Streamlit (single-file)
-├── best_model_pipeline.joblib    # Artifact pipeline model terbaik
+├── app.py                        # Form prediksi Streamlit yang ringan
+├── best_model_pipeline.joblib    # Pipeline preprocessing dan model terbaik
 ├── requirements.txt              # Dependensi inti untuk Streamlit Cloud
 ├── .streamlit/config.toml        # Tema minimalis
 └── .gitignore                    # Mengabaikan cache & virtual environment
 ```
 
-Grafik memakai chart bawaan Streamlit, jadi Matplotlib dan Seaborn tidak perlu
-di-install. Dependensi scikit-learn dan imbalanced-learn tetap diperlukan untuk
-memuat artifact model.
+Aplikasi difokuskan pada input 22 fitur dan prediksi. Model baru dimuat saat
+tombol prediksi ditekan; tab EDA dan prediksi batch dihilangkan agar halaman
+lebih ringan. Artifact deployment menyimpan preprocessing dan Random Forest.
+SMOTE hanya dipakai saat pelatihan, sehingga tidak diperlukan saat prediksi.
 
 ## Menjalankan Secara Lokal
 
@@ -31,5 +32,5 @@ streamlit run app.py
 1. Push seluruh file proyek (termasuk `app.py`, `best_model_pipeline.joblib`, `requirements.txt`, dan `.streamlit/config.toml`) ke repositori GitHub.
 2. Buka [share.streamlit.io](https://share.streamlit.io), pilih **New app**, lalu hubungkan ke repositori GitHub tersebut.
 3. Pada **Main file path**, isi `app.py`.
-4. Pada **Advanced settings**, pilih **Python 3.11** atau **3.12** agar instalasi `scikit-learn==1.6.1` berjalan lancar.
+4. Pada **Advanced settings**, pilih **Python 3.11** atau **3.12** sesuai versi training `scikit-learn==1.6.1`.
 5. Klik **Deploy** dan pastikan aplikasi dapat diakses secara publik.
