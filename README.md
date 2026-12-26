@@ -10,16 +10,18 @@ Aplikasi frontend berbasis **Streamlit** untuk **Tahap 6 (Deployment)** UAS Beng
 
 ```text
 ├── app.py                        # Form prediksi Streamlit yang ringan
-├── best_model_pipeline.joblib    # Pipeline preprocessing dan model terbaik
-├── requirements.txt              # Dependensi inti untuk Streamlit Cloud
-├── .streamlit/config.toml        # Tema minimalis
-└── .gitignore                    # Mengabaikan cache & virtual environment
+├── inference.py                  # Preprocessing dan inferensi Python standar
+├── model_metadata.json           # Metadata pipeline yang sudah dilatih
+├── forest.bin.gz                 # Random Forest dalam format biner terkompresi
+├── .streamlit/config.toml         # Tema Streamlit
+└── requirements.txt              # Hanya Streamlit sebagai dependency langsung
 ```
 
-Aplikasi difokuskan pada input 22 fitur dan prediksi. Model baru dimuat saat
-tombol prediksi ditekan; tab EDA dan prediksi batch dihilangkan agar halaman
-lebih ringan. Artifact deployment menyimpan preprocessing dan Random Forest.
-SMOTE hanya dipakai saat pelatihan, sehingga tidak diperlukan saat prediksi.
+Aplikasi difokuskan pada input 22 fitur dan prediksi. Preprocessing dan
+Random Forest diekspor ke format ringan agar aplikasi tidak perlu memasang
+scikit-learn, SciPy, imbalanced-learn, joblib, NumPy, atau pandas secara
+langsung. SMOTE hanya digunakan saat pelatihan. Model dimuat saat prediksi
+pertama dan digunakan kembali setelahnya.
 
 ## Menjalankan Secara Lokal
 
@@ -29,8 +31,8 @@ streamlit run app.py
 
 ## Deployment ke Streamlit Cloud
 
-1. Push seluruh file proyek (termasuk `app.py`, `best_model_pipeline.joblib`, `requirements.txt`, dan `.streamlit/config.toml`) ke repositori GitHub.
+1. Push file aplikasi, `inference.py`, `model_metadata.json`, `forest.bin.gz`, dan `requirements.txt` ke repositori GitHub.
 2. Buka [share.streamlit.io](https://share.streamlit.io), pilih **New app**, lalu hubungkan ke repositori GitHub tersebut.
 3. Pada **Main file path**, isi `app.py`.
-4. Pada **Advanced settings**, pilih **Python 3.11** atau **3.12** sesuai versi training `scikit-learn==1.6.1`.
+4. Pilih versi Python yang didukung Streamlit Cloud.
 5. Klik **Deploy** dan pastikan aplikasi dapat diakses secara publik.
